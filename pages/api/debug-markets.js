@@ -1,9 +1,9 @@
-/**
- * Debug — pagina mercados (por fecha Y por volumen) y muestra por qué se acepta/rechaza cada uno
+﻿/**
+ * Debug â€” pagina mercados (por fecha Y por volumen) y muestra por quÃ© se acepta/rechaza cada uno
  * GET /api/debug-markets
  */
 const NON_SPORTS  = ['invade','invasion','taiwan','ceasefire','election','president','congress','senate','nuclear','war ','bitcoin','btc','ethereum','eth','crypto','gta','album','movie','rihanna','taylor','kanye','carti','playboi','rapper','jesus','christ','alien','hurricane','earthquake','openai','chatgpt','tesla'];
-const FUTURES     = ['nba champion','nba mvp','super bowl','nfl champion','world series','mlb champion','stanley cup','nhl champion','win the league','win the pennant','win the season','la liga title','premier league title','bundesliga title','champions league winner','world cup winner','win the world cup','win the fifa','win the copa america','win the euro ','win the euros','win the champions league','ballon d\'or','mvp award','rookie of the year','heisman','golden boot'];
+const FUTURES     = ['nba champion','nba mvp','super bowl','nfl champion','world series','mlb champion','stanley cup','nhl champion','win the league','win the pennant','win the season','la liga title','premier league title','bundesliga title','champions league winner','world cup winner','win the world cup','win the fifa','win the copa america','win the euro ','win the euros','win the euro 20','win the uefa euro','win the champions league','uefa euro 20','ballon d\'or','mvp award','rookie of the year','heisman','golden boot'];
 const ESPORTS     = ['counter-strike','cs2','csgo','valorant','dota','league of legends','overwatch','rocket league','fortnite','pubg','esport'];
 const PROPS       = ['set winner','game winner','map winner','total games','total sets','total maps','over/','under/','spread','handicap',' ats ','bo3','bo5','best of 3','best of 5','first to','most aces','most kills','player props','anytime scorer','correct score','both teams to score','clean sheet','end in a draw','end in draw','in a draw?','will it be a draw','draw at halftime','draw at half','halftime draw','draw in the','result in a draw','finish in a draw','end as a draw',': draw ',': draw?','draft pick','be the first pick','be the second pick','be the third pick','mock draft',
   'removed from','banned from','suspended from','excluded from','disqualified from',
@@ -37,7 +37,7 @@ const SPORTS_CONFIRM = [
 
 function classify(m) {
   const text = ((m.question || '') + ' ' + (m.title || '')).toLowerCase();
-  // FIX: rechazar mercados cuya fecha de partido ya pasó
+  // FIX: rechazar mercados cuya fecha de partido ya pasÃ³
   const pastDate = text.match(/win on (\d{4}-\d{2}-\d{2})/);
   if (pastDate && new Date(pastDate[1]) < new Date()) return 'REJECTED:past-game-date';
   if (FUTURES.some(k => text.includes(k)))        return 'REJECTED:futures';
@@ -80,7 +80,7 @@ export default async function handler(req, res) {
     const MIN_VOL  = parseFloat(process.env.MIN_MARKET_VOLUME || '100');
     const MIN_P    = parseFloat(process.env.MIN_YES_PROB || '20');
     const MAX_P    = parseFloat(process.env.MAX_YES_PROB || '80');
-    const MAX_DAYS = parseInt(process.env.MAX_DAYS_TO_RESOLVE || '30');
+    const MAX_DAYS = parseInt(process.env.MAX_DAYS_TO_RESOLVE || '7');
 
     // Fuente 1: Events por tag_slug (NBA, NHL, MLB, etc.)
     const byTags = await Promise.all(
@@ -95,7 +95,7 @@ export default async function handler(req, res) {
       )
     ).then(r => r.flat());
 
-    // Fuente 2: Paginación dual por fecha + volumen
+    // Fuente 2: PaginaciÃ³n dual por fecha + volumen
     const [byDate, byVolume] = await Promise.all([
       Promise.all([0,1,2,3,4].map(i =>
         fetch(`${GAMMA}/markets?active=true&closed=false&archived=false&limit=100&offset=${i*100}&order=endDate&ascending=true`)
@@ -150,3 +150,4 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: err.message });
   }
 }
+
