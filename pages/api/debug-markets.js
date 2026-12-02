@@ -78,8 +78,8 @@ export default async function handler(req, res) {
   try {
     const GAMMA    = 'https://gamma-api.polymarket.com';
     const MIN_VOL  = parseFloat(process.env.MIN_MARKET_VOLUME || '100');
-    const MIN_P    = parseFloat(process.env.MIN_YES_PROB || '20');
-    const MAX_P    = parseFloat(process.env.MAX_YES_PROB || '80');
+    const MIN_P    = parseFloat(process.env.MIN_YES_PROB || '30');
+    const MAX_P    = parseFloat(process.env.MAX_YES_PROB || '70');
     const MAX_DAYS = parseInt(process.env.MAX_DAYS_TO_RESOLVE || '7');
 
     // Fuente 1: Events por tag_slug (NBA, NHL, MLB, etc.)
@@ -150,4 +150,5 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: err.message });
   }
 }
+
 
