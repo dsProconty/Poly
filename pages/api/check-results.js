@@ -24,7 +24,7 @@ async function fetchMarketPrice(conditionId) {
     // Precio YES desde tokens
     let yesPrice = null;
     if (Array.isArray(m.tokens)) {
-      const t = m.tokens.find(t => t.outcome?.toLowerCase() === 'yes');
+      const t = m.tokens.find(t => t.outcome?.toLowerCase() === 'yes') || m.tokens[0];
       if (t?.price != null) yesPrice = parseFloat(t.price);
     }
 

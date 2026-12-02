@@ -14,7 +14,13 @@ const fmt = (n) =>
 const pct = (n) =>
   n == null ? '—' : `${parseFloat(n).toFixed(1)}%`;
 
-function SideBadge({ side }) {
+function SideBadge({ side, team, question }) {
+  if (/: (O\/U [\d.]+|Team to Advance)$/.test(question || ''))
+    return (
+      <span title={team} style={{display:'inline-block',fontSize:11,fontWeight:600,padding:'3px 10px',borderRadius:12,background:'#DBEAFE',color:'#1E40AF'}}>
+        {team}
+      </span>
+    );
   if (side === 'YES')
     return (
       <span style={{display:'inline-flex',alignItems:'center',gap:3,fontSize:11,fontWeight:600,padding:'3px 10px',borderRadius:20,background:'#D1FAE5',color:'#065F46'}}>
@@ -114,7 +120,7 @@ function OpenRow({ p }) {
           {p.end_date ? new Date(p.end_date).toLocaleDateString('es-ES',{day:'2-digit',month:'short'}) : '—'}
         </div>
       </div>
-      <div><SideBadge side={p.rec_side} /></div>
+      <div><SideBadge side={p.rec_side} team={p.rec_team} question={p.question} /></div>
       <div style={{textAlign:'right',fontSize:13,fontWeight:600,color:'#0F172A'}}>{fmt(p.stake_usd)}</div>
       <div><ProbCompare market={p.market_prob} bot={p.rec_prob} /></div>
       <div style={{textAlign:'right'}}><EdgeBadge market={p.market_prob} bot={p.rec_prob} /></div>
@@ -137,7 +143,7 @@ function ClosedRow({ p }) {
           {p.closed_at ? new Date(p.closed_at).toLocaleDateString('es-ES',{day:'2-digit',month:'short',year:'2-digit'}) : '—'}
         </div>
       </div>
-      <div><SideBadge side={p.rec_side} /></div>
+      <div><SideBadge side={p.rec_side} team={p.rec_team} question={p.question} /></div>
       <div style={{textAlign:'right',fontSize:12,fontWeight:500,color:'#64748B'}}>{fmt(p.stake_usd)}</div>
       <div><ProbCompare market={p.market_prob} bot={p.rec_prob} /></div>
       <div style={{textAlign:'right',fontSize:12,fontWeight:600,color: pnl >= 0 ? '#059669' : '#DC2626'}}>
